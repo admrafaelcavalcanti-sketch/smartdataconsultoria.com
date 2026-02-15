@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartData - Consultoria em Dados e Business Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #a855f7;
+            --primary-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-pink: #ec4899;
+            --dark-bg: #0f172a;
+            --darker-bg: #020617;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --gradient-1: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
+            --gradient-2: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
+            --gradient-3: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--darker-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Background Effects */
+        .bg-gradient-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 1.2rem 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+        
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: var(--gradient-1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Mono', monospace;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .cta-nav {
+            padding: 0.6rem 1.5rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-content {
+            animation: fadeInLeft 1s ease-out;
+        }
+        
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .hero-tagline {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+        
+        .hero-tagline .gradient-text {
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 550px;
+            line-height: 1.7;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--primary-purple);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(168, 85, 247, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .hero-visual {
+            position: relative;
+            animation: fadeInRight 1s ease-out 0.3s backwards;
+        }
+        
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .dashboard-mockup {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            position: relative;
+            overflow: hidden;
+            background: var(--card-bg);
+            aspect-ratio: 16/10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .dashboard-mockup::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-1);
+            opacity: 0.1;
+        }
+        
+        .dashboard-placeholder {
+            position: relative;
+            z-index: 1;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 4rem 2rem;
+            background: rgba(30, 41, 59, 0.3);
+            border-top: 1px solid rgba(168, 85, 247, 0.2);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+        }
+        
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        /* About Section */
+        .section {
+            padding: 8rem 2rem;
+        }
+        
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-tag {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-purple);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .service-card:hover::before {
+            opacity: 0.05;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-purple);
+            box-shadow: 0 20px 50px rgba(168, 85, 247, 0.3);
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .service-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            position: relative;
+        }
+        
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+        
+        .benefits-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .benefit-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+        
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .benefit-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .benefit-content p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        .benefits-visual {
+            background: var(--card-bg);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .benefits-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-1);
+            opacity: 0.05;
+        }
+        
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .pricing-card {
+            background: var(--card-bg);
+            border: 2px solid rgba(168, 85, 247, 0.2);
+            border-radius: 20px;
+            padding: 3rem 2.5rem;
+            position: relative;
+            transition: all 0.4s;
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--primary-purple);
+            transform: scale(1.05);
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+        }
+        
+        .pricing-card.featured::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: var(--gradient-1);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary-purple);
+            box-shadow: 0 25px 60px rgba(168, 85, 247, 0.3);
+        }
+        
+        .pricing-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .pricing-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--primary-purple);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .pricing-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .pricing-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.4);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: var(--gradient-1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.4;
+        }
+        
+        .cta-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        
+        .cta-description {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.7;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-buttons .btn-primary {
+            background: white;
+            color: var(--primary-purple);
+        }
+        
+        .cta-buttons .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cta-buttons .btn-secondary {
+            border-color: white;
+            color: white;
+        }
+        
+        .cta-buttons .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--darker-bg);
+            border-top: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-brand h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .footer-brand p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--card-bg);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--gradient-1);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-purple);
+            transform: translateX(5px);
+        }
+        
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+            text-align: center;
+            color: var(--text-secondary);
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 1024px) {
+            .hero-container,
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-tagline {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-cta,
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient-overlay"></div>
+    
+    <div class="content-wrapper">
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon">SD</div>
+                    SMARTDATA
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#planos">Planos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+                <button class="cta-nav" onclick="window.location.href='#contato'">Fale Conosco</button>
+            </div>
+        </nav>
+        
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-tagline">
+                        Transforme Dados em <span class="gradient-text">Decisões Estratégicas</span>
+                    </h1>
+                    <p class="hero-description">
+                        Consultoria especializada em performance empresarial, com ferramentas avançadas em 
+                        análises de dados para gestores tomar decisões assertivas.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#contato" class="btn-primary">Agendar Diagnóstico Grátis</a>
+                        <a href="#sobre" class="btn-secondary">Saiba Mais</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="dashboard-mockup">
+                        <div class="dashboard-placeholder">
+                            📊 Dashboard Interativo Power BI
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="stats-container">
+                <div class="stat-item fade-in">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Empresas Atendidas</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Projetos Entregues</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Satisfação de Clientes</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="sobre" class="section">
+            <div class="section-container">
+                <div class="section-header fade-in">
+                    <div class="section-tag">Quem Somos</div>
+                    <h2 class="section-title">Especialistas em Análise de Dados</h2>
+                    <p class="section-description">
+                        Na SmartData, <strong>ajudamos empresas a gerenciar seus indicadores de performance</strong> 
+                        e <strong>tomar decisões estratégicas com base em dados reais</strong>.
+                    </p>
+                </div>
+                
+                <div class="benefits-grid">
+                    <div class="benefits-list">
+                        <div class="benefit-item fade-in">
+                            <div class="benefit-icon">📊</div>
+                            <div class="benefit-content">
+                                <h4>Dashboards Personalizados</h4>
+                                <p>Com dashboards personalizados em Power BI, entregamos insights claros e acionáveis que impulsionam resultados em até 50 dias.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item fade-in">
+                            <div class="benefit-icon">⚡</div>
+                            <div class="benefit-content">
+                                <h4>Eficiência e Agilidade</h4>
+                                <p>Mais de 10 empresas já contaram com nossa agilidade e foco em eficiência. Se você busca melhor performance e decisões mais inteligentes, somos o parceiro ideal.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item fade-in">
+                            <div class="benefit-icon">🎯</div>
+                            <div class="benefit-content">
+                                <h4>Resultados Mensuráveis</h4>
+                                <p>Transformamos dados complexos em visualizações claras que permitem monitoramento em tempo real das KPIs mais importantes para o seu negócio.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="benefits-visual fade-in">
+                        <div style="text-align: center; color: var(--text-secondary);">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">📈</div>
+                            <h3 style="margin-bottom: 0.5rem;">Dados que Geram Valor</h3>
+                            <p>Análises inteligentes para decisões estratégicas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Services Section -->
+        <section id="servicos" class="section" style="background: rgba(30, 41, 59, 0.3);">
+            <div class="section-container">
+                <div class="section-header fade-in">
+                    <div class="section-tag">O que Fazemos</div>
+                    <h2 class="section-title">Nossos Serviços</h2>
+                    <p class="section-description">
+                        Soluções completas em análise de dados para impulsionar seu negócio
+                    </p>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card fade-in">
+                        <div class="service-icon">🔍</div>
+                        <h3>Diagnóstico de Processos em Dados</h3>
+                        <p>Analisamos suas planilhas Excel para mapear gargalos, encontrar oportunidades e melhorar a eficiência dos seus processos.</p>
+                    </div>
+                    
+                    <div class="service-card fade-in">
+                        <div class="service-icon">📊</div>
+                        <h3>Análise de Dados Excel</h3>
+                        <p>Analisamos suas planilhas Excel para mapear gargalos, encontrar oportunidades e melhorar a eficiência dos seus processos.</p>
+                    </div>
+                    
+                    <div class="service-card fade-in">
+                        <div class="service-icon">💎</div>
+                        <h3>Dashboard Personalizado</h3>
+                        <p>Criamos visualizações interativas que permitem o monitoramento em tempo real das KPIs mais importantes para o seu negócio.</p>
+                    </div>
+                    
+                    <div class="service-card fade-in">
+                        <div class="service-icon">🤝</div>
+                        <h3>Consultoria Contínua</h3>
+                        <p>Criamos visualizações interativas que permitem o monitoramento em tempo real das KPIs mais importantes para o seu negócio.</p>
+                    </div>
+                    
+                    <div class="service-card fade-in">
+                        <div class="service-icon">🎯</div>
+                        <h3>Padronização de Processos</h3>
+                        <p>Estruturamos os processos entre as áreas, buscando entender o Macro Negócio e estruturando a gestão para performance e foco em resultados.</p>
+                    </div>
+                    
+                    <div class="service-card fade-in">
+                        <div class="service-icon">💰</div>
+                        <h3>Redução de Custos</h3>
+                        <p>Contamos com expertise prática em análise de dados, gestão de KPIs e criação de dashboards personalizados, entregando insights valiosos dos dados do negócio.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Why Choose Us Section -->
+        <section class="section">
+            <div class="section-container">
+                <div class="section-header fade-in">
+                    <div class="section-tag">Diferenciais</div>
+                    <h2 class="section-title">Por que Contar com uma Consultoria em Dados?</h2>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card fade-in">
+                        <div class="service-icon">💼</div>
+                        <h3>Redução de Custos Operacionais</h3>
+                        <p>Não há excesso trabalhistas, como as contratações CLT. Apenas no serviço entregue, com mais flexibilidade e previsibilidade financeira.</p>
+                    </div>
+                    
+                    <div class="service-card fade-in">
+                        <div class="service-icon">🎓</div>
+                        <h3>Especialização Técnica e Foco em Performance</h3>
+                        <p>Contamos com expertise prática em análise de dados, gestão de KPIs e criação de dashboards personalizados, entregando insights valiosos dos dados do negócio.</p>
+                    </div>
+                    
+                    <div class="service-card fade-in">
+                        <div class="service-icon">⚙️</div>
+                        <h3>Padronização de Processos</h3>
+                        <p>Estruturamos os processos entre as áreas, buscando entender o Macro Negócio e estruturando a gestão para performance e foco em resultados.</p>
+                    </div>
+                    
+                    <div class="service-card fade-in">
+                        <div class="service-icon">📉</div>
+                        <h3>Redução de Custos</h3>
+                        <p>Contamos com expertise de empresas que alcançaram a redução de custos e extraíram insights valiosos dos dados, identificando oportunidades e promovendo maior eficiência operacional.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pricing Section -->
+        <section id="planos" class="section" style="background: rgba(30, 41, 59, 0.3);">
+            <div class="section-container">
+                <div class="section-header fade-in">
+                    <div class="section-tag">Investimento</div>
+                    <h2 class="section-title">Opções de Planos</h2>
+                    <p class="section-description">
+                        Escolha o plano ideal para sua empresa começar a transformação digital
+                    </p>
+                </div>
+                
+                <div class="pricing-grid">
+                    <div class="pricing-card fade-in">
+                        <h3 class="pricing-name">Start</h3>
+                        <div class="pricing-price">R$ 2.500</div>
+                        <ul class="pricing-features">
+                            <li>Diagnóstico de Projeto</li>
+                            <li>1/4 semana de Treinamento sobre BI</li>
+                            <li>Consultoria contínua semanal</li>
+                        </ul>
+                        <button class="pricing-btn">Começar Agora</button>
+                    </div>
+                    
+                    <div class="pricing-card featured fade-in">
+                        <h3 class="pricing-name">Profissional</h3>
+                        <div class="pricing-price">R$ 5.000</div>
+                        <ul class="pricing-features">
+                            <li>Diagnóstico de Projeto</li>
+                            <li>Treinamento sobre BI</li>
+                            <li>1 Dashboard personalizado</li>
+                            <li>Consultoria contínua semanalmente seguindo a sexta</li>
+                            <li>Apresentação de Relatórios Semanais</li>
+                        </ul>
+                        <button class="pricing-btn">Plano Mais Popular</button>
+                    </div>
+                    
+                    <div class="pricing-card fade-in">
+                        <h3 class="pricing-name">Pro Plus</h3>
+                        <div class="pricing-price">R$ 10.000</div>
+                        <ul class="pricing-features">
+                            <li>Diagnóstico de Projeto</li>
+                            <li>Treinamento sobre BI</li>
+                            <li>2 Dashboards personalizados</li>
+                            <li>Consultoria contínua semanalmente seguindo a sexta</li>
+                            <li>Apresentação de Relatórios Semanais</li>
+                            <li>Automação e Utilização de aplicativo para Inserção</li>
+                        </ul>
+                        <button class="pricing-btn">Solução Completa</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section id="contato" class="cta-section">
+            <div class="cta-container">
+                <h2 class="cta-title">Vamos Subir de Fase?!</h2>
+                <p class="cta-description">
+                    Diga ADEUS ÀS PLANILHAS e tenha as informações de seu negócio na 
+                    palma das Mãos e analise seus resultados diariamente!
+                </p>
+                <div class="cta-buttons">
+                    <a href="https://wa.me/5581999999999" class="btn-primary" target="_blank">Falar com Consultor</a>
+                    <a href="mailto:contato@smartdata.com.br" class="btn-secondary">Enviar Email</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer>
+            <div class="footer-container">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                        <h3>SMARTDATA</h3>
+                        <p>Transformando dados em decisões estratégicas. Especialistas em Business Intelligence e análise de dados.</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="LinkedIn">in</a>
+                            <a href="#" aria-label="Instagram">ig</a>
+                            <a href="#" aria-label="Facebook">fb</a>
+                            <a href="#" aria-label="WhatsApp">wa</a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h4>Empresa</h4>
+                        <ul>
+                            <li><a href="#sobre">Sobre Nós</a></li>
+                            <li><a href="#servicos">Serviços</a></li>
+                            <li><a href="#planos">Planos</a></li>
+                            <li><a href="#">Blog</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h4>Serviços</h4>
+                        <ul>
+                            <li><a href="#">Business Intelligence</a></li>
+                            <li><a href="#">Dashboards Power BI</a></li>
+                            <li><a href="#">Análise de Dados</a></li>
+                            <li><a href="#">Consultoria</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h4>Contato</h4>
+                        <ul>
+                            <li><a href="tel:+5581999999999">+55 (81) 99999-9999</a></li>
+                            <li><a href="mailto:contato@smartdata.com.br">contato@smartdata.com.br</a></li>
+                            <li><a href="#">Recife - PE</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>&copy; 2025 SmartData - Consultoria em Dados. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Smooth scroll animation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(15, 23, 42, 0.95)';
+            } else {
+                nav.style.background = 'rgba(15, 23, 42, 0.8)';
+            }
+        });
+    </script>
+</body>
+</html>
